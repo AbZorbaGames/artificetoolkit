@@ -4,6 +4,7 @@ using System.Linq;
 using ArtificeToolkit.Editor.VisualElements;
 using UnityEditor.UIElements;
 using UnityEngine;
+using UnityEngine.Assemblies;
 using UnityEngine.UIElements;
 
 namespace ArtificeToolkit.Editor
@@ -68,7 +69,7 @@ namespace ArtificeToolkit.Editor
             
             // cache types from app domain
             if (_cachedAllTypes == null)
-                _cachedAllTypes = AppDomain.CurrentDomain.GetAssemblies().SelectMany(assembly => assembly.GetTypes())
+                _cachedAllTypes = CurrentAssemblies.GetLoadedAssemblies().SelectMany(assembly => assembly.GetTypes())
                     .ToList();
             
             // Find soIgnoreList
