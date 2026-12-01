@@ -32,11 +32,11 @@ namespace ArtificeToolkit.Editor
             {
                 if (_nullHandler == null)
                 {
-                    var field = ScriptAttributeUtility.GetField("s_SharedNullHandler", BindingFlags.Static | BindingFlags.NonPublic);
-                    if (field == null)
+                    var f = ScriptAttributeUtility.GetField("s_SharedNullHandler", BindingFlags.Static | BindingFlags.NonPublic);
+                    if (f == null)
                         throw new ArgumentException("Could not find \'s_SharedNullHandler\'.");
                     
-                    _nullHandler = field.GetValue(null);
+                    _nullHandler = f.GetValue(null);
                 }
                 return _nullHandler;
             }
