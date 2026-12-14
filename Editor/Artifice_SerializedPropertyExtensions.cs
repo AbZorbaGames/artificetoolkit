@@ -355,9 +355,16 @@ namespace ArtificeToolkit.Editor
         public static IEnumerable<Attribute> GetAttributes(this SerializedProperty property)
         {
             var fieldInfo = GetFieldNested(property.serializedObject.targetObject, property.propertyPath);
-
+            
             if (fieldInfo != null)
-                return (Attribute[])fieldInfo.GetCustomAttributes(true);
+            {
+                List<Attribute> attributes = new List<Attribute>();
+
+                foreach (object customAttribute in fieldInfo.GetCustomAttributes(true))
+                    attributes.Add(customAttribute as Attribute);
+
+                return attributes;
+            }
 
             return new Attribute[]{};
         }
