@@ -84,7 +84,7 @@ namespace ArtificeToolkit.Editor
                 .GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
                 .Where(field =>
                     !field.IsStatic &&
-                    !field.IsNotSerialized &&
+                    !field.IsDefined(typeof(System.NonSerializedAttribute), false) &&
                     (field.IsPublic || field.GetCustomAttribute<SerializeField>() != null))
                 .Select(field => field.Name)
                 .ToArray();

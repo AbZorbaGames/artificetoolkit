@@ -11,6 +11,7 @@ using ArtificeToolkit.Editor.VisualElements;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
+using UnityEngine.Assemblies;
 using UnityEngine.UIElements;
 
 // ReSharper disable GCSuppressFinalizeForTypeWithoutDestructor
@@ -704,7 +705,7 @@ namespace ArtificeToolkit.Editor
                 // Return cached if found. Otherwise search assemblies.
                 if (TypeCache.TryGetValue(typeName, out var arrayElementType) == false) 
                 {
-                    arrayElementType = AppDomain.CurrentDomain.GetAssemblies()
+                    arrayElementType = CurrentAssemblies.GetLoadedAssemblies()
                         .SelectMany(a => {
                             try { return a.GetTypes(); } catch { return Array.Empty<Type>(); }
                         })
