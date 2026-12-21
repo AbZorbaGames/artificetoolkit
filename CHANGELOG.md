@@ -1,5 +1,8 @@
 # Change Log:
 
+## 2.5.2
+- Fix: `EnumToggle` no longer throws on Undo when the Undo removed its list element, or when its drawer was disposed during the same Undo.
+
 ## 2.5.1
 - Fix: Updated `ArtificeDrawer` so that it uses Unity's native Dictionary drawer. Upon using the native drawer, you cannot use `CustomAttributes` inside the dictionary pair, so there is still good use for Artifice's own `SerializedDictionary`.
 
