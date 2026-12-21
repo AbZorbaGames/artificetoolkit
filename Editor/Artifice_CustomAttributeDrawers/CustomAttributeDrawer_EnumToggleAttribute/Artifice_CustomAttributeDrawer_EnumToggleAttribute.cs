@@ -230,6 +230,9 @@ namespace ArtificeToolkit.Editor.Artifice_CustomAttributeDrawers.CustomAttribute
 
         private void UpdateAllButtonVisuals()
         {
+            if (CanReadProperty() == false)
+                return;
+
             var target = _property.GetTarget<Enum>();
 
             foreach (var pair in _buttonStateMap)
@@ -242,6 +245,25 @@ namespace ArtificeToolkit.Editor.Artifice_CustomAttributeDrawers.CustomAttribute
                 else
                     state.Button.Query<Button>().First().RemoveFromClassList("toggle-button-pressed");
             }
+        }
+
+        /// <summary>
+        /// Returns false when <see cref="_property"/> can no longer be read. Undo can run
+        /// <see cref="UpdateAllButtonVisuals"/> after this drawer was disposed, because Undo invokes a
+        /// snapshot of its handler list, or after the Undo itself removed the array element or object
+        /// the property points to.
+        /// </summary>
+        private bool CanReadProperty()
+        {
+            if (_disposed || _property.Verify() == false)
+                return false;
+
+            var serializedObject = _property.serializedObject;
+            if (serializedObject.targetObject == null)
+                return false;
+
+            serializedObject.UpdateIfRequiredOrScript();
+            return serializedObject.FindProperty(_property.propertyPath) != null;
         }
     }
 }
